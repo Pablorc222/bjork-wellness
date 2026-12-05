@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BJÖRK WELLNESS · Drenaje Linfático Premium en Barcelona</title>
+<meta name="description" content="Drenaje linfático premium y método BJÖRK SCULPT® en Barcelona. Desinflamación, longevidad y bienestar desde el interior. Reserva por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#F7F3EC',
+          sand: '#EDE5D8',
+          bone: '#FBF9F5',
+          sage: { DEFAULT: '#8E9E89', light: '#C9D3C4', dark: '#5F6E5B' },
+          earth: '#A3826A',
+          gold: '#B49A6C',
+          charcoal: '#2A2926'
+        },
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { -webkit-font-smoothing: antialiased; }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .delay-1 { transition-delay: .12s; } .delay-2 { transition-delay: .24s; } .delay-3 { transition-delay: .36s; }
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+  .enso { border-radius: 50%; border: 10px solid currentColor; border-right-color: transparent; transform: rotate(-35deg); }
+  .compare-range { -webkit-appearance: none; appearance: none; background: transparent; }
+  .compare-range::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; border-radius: 50%; background: transparent; cursor: ew-resize; }
+  .compare-range::-moz-range-thumb { width: 44px; height: 44px; border: 0; background: transparent; cursor: ew-resize; }
+  .link-underline { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s ease; }
+  .link-underline:hover { background-size: 100% 1px; }
+  .marquee { animation: marquee 32s linear infinite; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .marquee { animation: none; } }
+</style>
+</head>
+<body class="bg-bone text-charcoal font-sans font-light">
+
+<!-- ========== HEADER ========== -->
+<header id="header" class="fixed inset-x-0 top-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 h-20 flex items-center justify-between">
+    <a href="#inicio" class="flex items-center gap-3 group">
+      <span class="relative w-9 h-9 text-charcoal"><span class="enso absolute inset-0 !border-[3px]"></span></span>
+      <span class="leading-none">
+        <span class="block font-serif text-xl tracking-[.18em] font-semibold">BJÖRK</span>
+        <span class="block text-[9px] tracking-[.5em] text-earth mt-0.5">WELLNESS</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-9 text-[13px] tracking-wide">
+      <a href="#metodo" class="link-underline">El Método</a>
+      <a href="#servicios" class="link-underline">Servicios</a>
+      <a href="#historia" class="link-underline">Mi Historia</a>
+      <a href="#testimonios" class="link-underline">Testimonios</a>
+      <a href="#tienda" class="link-underline">Tienda</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a data-wa href="#" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 bg-charcoal text-bone text-[13px] px-5 py-3 rounded-full hover:bg-sage-dark transition-colors duration-300">
+        Reservar Sesión
+      </a>
+      <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false" class="lg:hidden w-11 h-11 flex flex-col justify-center items-center gap-1.5">
+        <span class="block w-6 h-px bg-charcoal transition-transform duration-300"></span>
+        <span class="block w-6 h-px bg-charcoal transition-opacity duration-300"></span>
+        <span class="block w-6 h-px bg-charcoal transition-transform duration-300"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" class="fixed inset-0 z-40 bg-cream flex flex-col justify-center px-8 opacity-0 pointer-events-none transition-opacity duration-500">
+  <nav class="flex flex-col gap-6 font-serif text-4xl">
+    <a href="#metodo" class="mm-link">El Método</a>
+    <a href="#servicios" class="mm-link">Servicios</a>
+    <a href="#historia" class="mm-link">Mi Historia</a>
+    <a href="#testimonios" class="mm-link">Testimonios</a>
+    <a href="#tienda" class="mm-link">Tienda</a>
+  </nav>
+  <a data-wa href="#" target="_blank" rel="noopener" class="mt-12 inline-flex justify-center bg-charcoal text-bone px-6 py-4 rounded-full text-sm tracking-wide">Reservar por WhatsApp</a>
+  <p class="mt-10 text-xs tracking-[.3em] text-earth">BARCELONA · ONLINE</p>
+</div>
+
+<main>
+<!-- ========== HERO ========== -->
+<section id="inicio" class="relative min-h-screen pt-28 pb-16 md:pt-32 overflow-hidden bg-gradient-to-b from-cream via-bone to-bone">
+  <div class="absolute -right-40 -top-40 w-[520px] h-[520px] text-sage-light/60 pointer-events-none"><div class="enso w-full h-full !border-[40px]"></div></div>
+  <div class="relative max-w-7xl mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-6 reveal">
+      <p class="text-[11px] tracking-[.4em] text-earth mb-6">DRENAJE LINFÁTICO PREMIUM · BARCELONA</p>
+      <h1 class="font-serif text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-7xl font-normal">
+        Desinflamación, <em class="text-sage-dark">Longevidad</em><br class="hidden sm:block"> y Bienestar desde el Interior
+      </h1>
+      <p class="mt-7 text-base md:text-lg text-charcoal/75 max-w-xl leading-relaxed">
+        Drenaje Linfático Premium y método <strong class="font-medium text-charcoal">BJÖRK SCULPT®</strong>: reduce hasta +4 cm desde tu primera sesión y transforma tu relación con tu cuerpo.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-5">
+        <a data-wa href="#" target="_blank" rel="noopener" class="group inline-flex items-center justify-center gap-3 bg-charcoal text-bone px-8 py-4 rounded-full text-sm tracking-wide hover:bg-sage-dark transition-all duration-300 hover:shadow-xl hover:shadow-sage/20">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+          Agendar por WhatsApp
+          <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </a>
+        <a href="#metodo" class="text-sm tracking-wide link-underline self-center sm:self-auto">Conoce el método</a>
+      </div>
+      <div class="mt-14 flex items-center gap-8 text-charcoal/70">
+        <div><p class="font-serif text-3xl text-charcoal">56K+</p><p class="text-[11px] tracking-widest mt-1">COMUNIDAD</p></div>
+        <span class="w-px h-10 bg-charcoal/15"></span>
+        <div><p class="font-serif text-3xl text-charcoal">+4 cm</p><p class="text-[11px] tracking-widest mt-1">1ª SESIÓN</p></div>
+        <span class="w-px h-10 bg-charcoal/15"></span>
+        <div><p class="font-serif text-3xl text-charcoal">50'</p><p class="text-[11px] tracking-widest mt-1">MANOS Y ACEITE</p></div>
+      </div>
+    </div>
+    <div class="lg:col-span-6 reveal delay-2">
+      <div class="relative mx-auto max-w-md lg:max-w-none">
+        <!-- FOTO HERO: sustituir el div por <img src="..." class="w-full h-full object-cover"> -->
+        <div class="grain relative aspect-[4/5] rounded-t-full rounded-b-[2rem] overflow-hidden bg-gradient-to-br from-sand via-[#E3D6C3] to-sage-light shadow-2xl shadow-earth/10">
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-earth/70">
+            <div class="w-24 h-24 text-earth/40"><div class="enso w-full h-full !border-[6px]"></div></div>
+            <p class="mt-6 text-[11px] tracking-[.4em]">FOTO PRINCIPAL</p>
+          </div>
+        </div>
+        <div class="absolute -left-4 sm:-left-10 bottom-10 bg-bone/90 backdrop-blur px-5 py-4 rounded-2xl shadow-xl max-w-[220px]">
+          <p class="font-serif italic text-lg leading-snug">“El cambio empieza por dentro.”</p>
+          <p class="text-[10px] tracking-[.3em] text-earth mt-2">— LUPE, FUNDADORA</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="border-y border-charcoal/10 bg-cream overflow-hidden py-5">
+  <div class="marquee flex whitespace-nowrap gap-12 font-serif italic text-2xl text-sage-dark w-max">
+    <span>Desinflamación</span><span>·</span><span>Activación ganglionar</span><span>·</span><span>Détox</span><span>·</span><span>Longevidad</span><span>·</span><span>Solo manos y aceite</span><span>·</span><span>Bienestar holístico</span><span>·</span>
+    <span>Desinflamación</span><span>·</span><span>Activación ganglionar</span><span>·</span><span>Détox</span><span>·</span><span>Longevidad</span><span>·</span><span>Solo manos y aceite</span><span>·</span><span>Bienestar holístico</span><span>·</span>
+  </div>
+</div>
+
+<!-- ========== MÉTODO ========== -->
+<section id="metodo" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <div class="grid lg:grid-cols-12 gap-10 mb-16">
+      <div class="lg:col-span-5 reveal">
+        <p class="text-[11px] tracking-[.4em] text-earth mb-5">EL MÉTODO</p>
+        <h2 class="font-serif text-4xl md:text-5xl leading-tight">Un drenaje que va más allá de la estética</h2>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7 reveal delay-1">
+        <p class="text-charcoal/75 leading-relaxed text-lg">
+          En BJÖRK no hay máquinas: <strong class="font-medium text-charcoal">solo manos y aceite</strong>. Cada sesión comienza con la activación ganglionar para que tu sistema linfático elimine lo que tu cuerpo retiene.
+        </p>
+        <ul class="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+          <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Retención de líquidos</li>
+          <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Celulitis</li>
+          <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Flacidez</li>
+          <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Abdomen hinchado</li>
+          <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Détox corporal</li>
+          <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Acompañamiento en lipedema</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="reveal group bg-cream rounded-[2rem] p-9 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-earth/10">
+        <div class="w-14 h-14 rounded-full border border-sage flex items-center justify-center text-sage-dark mb-8 transition-colors duration-500 group-hover:bg-sage group-hover:text-bone">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>
+        </div>
+        <p class="text-[11px] tracking-[.3em] text-earth">01</p>
+        <h3 class="font-serif text-3xl mt-2">Desinflamación Real</h3>
+        <p class="mt-4 text-charcoal/70 leading-relaxed text-[15px]">Reduce volumen y pesadez desde la primera sesión. Notarás tu cuerpo más ligero y tu ropa, más holgada.</p>
+      </article>
+      <article class="reveal delay-1 group bg-sage text-bone rounded-[2rem] p-9 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-sage/30">
+        <div class="w-14 h-14 rounded-full border border-bone/50 flex items-center justify-center mb-8 transition-colors duration-500 group-hover:bg-bone group-hover:text-sage-dark">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+        </div>
+        <p class="text-[11px] tracking-[.3em] text-bone/70">02</p>
+        <h3 class="font-serif text-3xl mt-2">Activación Ganglionar</h3>
+        <p class="mt-4 text-bone/85 leading-relaxed text-[15px]">Abrimos las vías linfáticas antes de drenar para que el cuerpo elimine líquidos y toxinas de forma natural.</p>
+      </article>
+      <article class="reveal delay-2 group bg-cream rounded-[2rem] p-9 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-earth/10">
+        <div class="w-14 h-14 rounded-full border border-sage flex items-center justify-center text-sage-dark mb-8 transition-colors duration-500 group-hover:bg-sage group-hover:text-bone">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24"><path d="M12 21C7 17 3 13.5 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4.5-4 8-9 12z"/></svg>
+        </div>
+        <p class="text-[11px] tracking-[.3em] text-earth">03</p>
+        <h3 class="font-serif text-3xl mt-2">Bienestar Holístico</h3>
+        <p class="mt-4 text-charcoal/70 leading-relaxed text-[15px]">Cuerpo, hábitos y emociones. Te acompaño para que los resultados duren y conectes de verdad contigo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICIOS ========== -->
+<section id="servicios" class="py-24 md:py-32 bg-sand/60">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <p class="text-[11px] tracking-[.4em] text-earth mb-5">SERVICIOS & FORMACIONES</p>
+      <h2 class="font-serif text-4xl md:text-5xl leading-tight">Presencial en Barcelona u online, estés donde estés</h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6">
+      <article class="reveal group relative bg-bone rounded-[2rem] overflow-hidden flex flex-col">
+        <div class="grain relative aspect-[16/9] bg-gradient-to-br from-[#D9C7B0] to-earth/60 overflow-hidden">
+          <div class="absolute inset-0 transition-transform duration-[1.2s] group-hover:scale-105 flex items-center justify-center text-bone/80 text-[11px] tracking-[.4em]">FOTO CABINA</div>
+          <span class="absolute top-5 left-5 bg-bone/90 text-[10px] tracking-[.3em] px-3 py-1.5 rounded-full">PRESENCIAL · BCN</span>
+        </div>
+        <div class="p-8 md:p-10 flex flex-col flex-1">
+          <h3 class="font-serif text-3xl md:text-4xl">BJÖRK SCULPT<sup class="text-lg">®</sup></h3>
+          <p class="mt-4 text-charcoal/70 leading-relaxed">Drenaje linfático corporal y facial de 50 minutos. Resultados visibles desde la primera cita.</p>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-3"><span class="text-gold">✦</span>Drenaje corporal · abdomen, piernas y glúteos</li>
+            <li class="flex gap-3"><span class="text-gold">✦</span>Drenaje linfático facial · rostro desinflamado y luminoso</li>
+            <li class="flex gap-3"><span class="text-gold">✦</span>Valoración personalizada en cada sesión</li>
+          </ul>
+          <div class="mt-auto pt-8 flex items-center justify-between border-t border-charcoal/10">
+            <span class="text-sm text-charcoal/60">50 min · manos y aceite</span>
+            <a data-wa href="#" target="_blank" rel="noopener" class="text-sm font-medium link-underline">Reservar →</a>
+          </div>
+        </div>
+      </article>
+      <article class="reveal delay-1 group relative bg-charcoal text-bone rounded-[2rem] overflow-hidden flex flex-col">
+        <div class="grain relative aspect-[16/9] bg-gradient-to-br from-sage-dark to-[#3E4A3B] overflow-hidden">
+          <div class="absolute inset-0 transition-transform duration-[1.2s] group-hover:scale-105 flex items-center justify-center text-bone/60 text-[11px] tracking-[.4em]">FOTO CURSO</div>
+          <span class="absolute top-5 left-5 bg-bone/90 text-charcoal text-[10px] tracking-[.3em] px-3 py-1.5 rounded-full">ONLINE · ES / EN</span>
+        </div>
+        <div class="p-8 md:p-10 flex flex-col flex-1">
+          <h3 class="font-serif text-3xl md:text-4xl">Coaching & Cursos Online</h3>
+          <p class="mt-4 text-bone/75 leading-relaxed">Aprende a cuidar tu sistema linfático desde casa, con técnicas sencillas y hábitos antiinflamatorios que puedes mantener.</p>
+          <ul class="mt-6 space-y-3 text-sm text-bone/90">
+            <li class="flex gap-3"><span class="text-gold">✦</span>Dry Brushing y auto-drenaje paso a paso</li>
+            <li class="flex gap-3"><span class="text-gold">✦</span>Hábitos y alimentación antiinflamatoria</li>
+            <li class="flex gap-3"><span class="text-gold">✦</span>Formación para profesionales del drenaje</li>
+          </ul>
+          <div class="mt-auto pt-8 flex items-center justify-between border-t border-bone/15">
+            <span class="text-sm text-bone/60">A tu ritmo</span>
+            <a data-wa data-msg="¡Hola Lupe! 🌿 Me interesan tus cursos online y el coaching. ¿Me cuentas más?" href="#" target="_blank" rel="noopener" class="text-sm font-medium link-underline">Más información →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RESULTADOS ========== -->
+<section id="resultados" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-5 reveal">
+      <p class="text-[11px] tracking-[.4em] text-earth mb-5">RESULTADOS REALES</p>
+      <h2 class="font-serif text-4xl md:text-5xl leading-tight">Cambios de <em>una sola</em> sesión</h2>
+      <p class="mt-6 text-charcoal/70 leading-relaxed">50 minutos. Solo manos y aceite. Desliza para ver la diferencia.</p>
+      <div id="tabs" class="mt-10 flex flex-wrap gap-3">
+        <button data-tab="0" class="tab px-5 py-2.5 rounded-full text-sm border border-charcoal bg-charcoal text-bone transition-all">Abdomen</button>
+        <button data-tab="1" class="tab px-5 py-2.5 rounded-full text-sm border border-charcoal/25 hover:border-charcoal transition-all">Piernas</button>
+        <button data-tab="2" class="tab px-5 py-2.5 rounded-full text-sm border border-charcoal/25 hover:border-charcoal transition-all">Rostro</button>
+      </div>
+    </div>
+    <div class="lg:col-span-7 reveal delay-1">
+      <!-- COMPARADOR: sustituir los fondos por fotos reales (antes / después) -->
+      <div id="compare" class="relative aspect-[4/3] rounded-[2rem] overflow-hidden select-none shadow-2xl shadow-earth/10">
+        <div id="after" class="grain absolute inset-0 bg-gradient-to-br from-sage-light to-[#B9C6B3] flex items-end justify-end p-6">
+          <span class="bg-bone/90 text-[10px] tracking-[.35em] px-3 py-1.5 rounded-full">DESPUÉS</span>
+        </div>
+        <div id="before" class="grain absolute inset-0 bg-gradient-to-br from-[#E2D3BF] to-[#CDB79C] flex items-end p-6" style="clip-path: inset(0 50% 0 0)">
+          <span class="bg-bone/90 text-[10px] tracking-[.35em] px-3 py-1.5 rounded-full">ANTES</span>
+        </div>
+        <p id="compareLabel" class="absolute top-6 inset-x-0 text-center text-[11px] tracking-[.4em] text-charcoal/50">FOTOS · ABDOMEN</p>
+        <div id="handle" class="absolute top-0 bottom-0 w-px bg-bone pointer-events-none" style="left:50%">
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-bone shadow-lg flex items-center justify-center text-charcoal text-sm">⟷</div>
+        </div>
+        <input id="range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después" class="compare-range absolute inset-0 w-full h-full opacity-0 cursor-ew-resize">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIOS ========== -->
+<section id="testimonios" class="py-24 md:py-32 bg-cream">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <p class="text-[11px] tracking-[.4em] text-earth mb-5">MIS BJÖRK</p>
+      <h2 class="font-serif text-4xl md:text-5xl leading-tight">Clientas felices, el árbol que crece</h2>
+    </div>
+    <!-- TESTIMONIOS: sustituir por reseñas reales de clientas (con su permiso) -->
+    <div id="testiTrack" class="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 md:mx-0 md:px-0">
+      <figure class="reveal snap-center shrink-0 w-[85%] md:w-auto bg-bone rounded-[2rem] p-9 flex flex-col">
+        <span class="font-serif text-6xl leading-none text-gold">“</span>
+        <blockquote class="font-serif italic text-xl leading-relaxed text-charcoal/60 mt-2">Espacio para la reseña de una clienta real sobre su experiencia con el drenaje.</blockquote>
+        <figcaption class="mt-auto pt-8 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-sand"></span><span class="text-sm">Nombre clienta<br><span class="text-xs text-charcoal/50">Drenaje corporal</span></span></figcaption>
+      </figure>
+      <figure class="reveal delay-1 snap-center shrink-0 w-[85%] md:w-auto bg-bone rounded-[2rem] p-9 flex flex-col">
+        <span class="font-serif text-6xl leading-none text-gold">“</span>
+        <blockquote class="font-serif italic text-xl leading-relaxed text-charcoal/60 mt-2">Espacio para la reseña de una clienta real sobre BJÖRK SCULPT®.</blockquote>
+        <figcaption class="mt-auto pt-8 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-sage-light"></span><span class="text-sm">Nombre clienta<br><span class="text-xs text-charcoal/50">BJÖRK SCULPT®</span></span></figcaption>
+      </figure>
+      <figure class="reveal delay-2 snap-center shrink-0 w-[85%] md:w-auto bg-bone rounded-[2rem] p-9 flex flex-col">
+        <span class="font-serif text-6xl leading-none text-gold">“</span>
+        <blockquote class="font-serif italic text-xl leading-relaxed text-charcoal/60 mt-2">Espacio para la reseña de una alumna real de los cursos online.</blockquote>
+        <figcaption class="mt-auto pt-8 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-[#E0CDB5]"></span><span class="text-sm">Nombre alumna<br><span class="text-xs text-charcoal/50">Curso online</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MI HISTORIA ========== -->
+<section id="historia" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="lg:col-span-5 reveal">
+      <!-- FOTO LUPE -->
+      <div class="grain relative aspect-[3/4] rounded-[2rem] overflow-hidden bg-gradient-to-b from-[#E6DACA] to-[#CBB79F]">
+        <div class="absolute inset-0 flex items-center justify-center text-bone text-[11px] tracking-[.4em]">FOTO LUPE</div>
+      </div>
+    </div>
+    <div class="lg:col-span-7 reveal delay-1">
+      <p class="text-[11px] tracking-[.4em] text-earth mb-5">MI HISTORIA</p>
+      <h2 class="font-serif text-4xl md:text-5xl leading-tight">BJÖRK es más que un servicio</h2>
+      <div class="mt-8 space-y-5 text-charcoal/75 leading-relaxed text-[17px]">
+        <p>Soy Lupe. Hace unos años me diagnosticaron <em>intolerancia a la fructosa</em>, y buscando cómo sentirme mejor descubrí los masajes linfomodelantes del método de Manuela Shala. Cambiaron mi forma de entender el cuerpo.</p>
+        <p>Siempre soñé con hacer algo para ayudar a las mujeres: a sentirse más bellas, más sanas y mejor con su cuerpo. Escucharlas, acompañarlas y compartir todo lo que sé. Así nació BJÖRK.</p>
+        <p>Cada sesión es algo más profundo e íntimo de lo que parece: trabajamos en equipo y, juntas, lo hacemos posible.</p>
+      </div>
+      <blockquote class="mt-12 border-l-2 border-gold pl-6">
+        <p class="font-serif italic text-3xl md:text-4xl leading-snug">“No existe nada demasiado alto para quien consigue volar.”</p>
+        <footer class="mt-4 font-serif text-2xl text-earth">Con amor, Lupe</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TIENDA / ESENCIALES ========== -->
+<section id="tienda" class="py-24 md:py-32 bg-sand/60">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 reveal">
+      <div>
+        <p class="text-[11px] tracking-[.4em] text-earth mb-5">ESENCIALES BJÖRK</p>
+        <h2 class="font-serif text-4xl md:text-5xl leading-tight">Mis favoritos para drenar en casa</h2>
+      </div>
+      <p class="text-sm text-charcoal/60 max-w-xs">Herramientas que uso y recomiendo para potenciar los resultados entre sesiones.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <a href="https://amzn.to/4jrVwiE" target="_blank" rel="noopener sponsored" class="reveal group bg-bone rounded-[2rem] p-6 flex flex-col">
+        <div class="aspect-square rounded-2xl bg-gradient-to-br from-[#E7EDE2] to-sage-light flex items-center justify-center text-6xl transition-transform duration-700 group-hover:scale-[1.03]">🥕</div>
+        <p class="mt-6 text-[10px] tracking-[.35em] text-earth">DÉTOX</p>
+        <h3 class="font-serif text-2xl mt-1">Extractor de Zumos</h3>
+        <p class="text-sm text-charcoal/60 mt-2">Zumos verdes para empezar el día desinflamada.</p>
+        <span class="mt-6 inline-flex items-center justify-between border-t border-charcoal/10 pt-5 text-sm font-medium">Ver en Amazon <span class="transition-transform duration-300 group-hover:translate-x-1">→</span></span>
+      </a>
+      <a href="https://amzn.to/4dyRPY5" target="_blank" rel="noopener sponsored" class="reveal delay-1 group bg-bone rounded-[2rem] p-6 flex flex-col">
+        <div class="aspect-square rounded-2xl bg-gradient-to-br from-[#F1E8DA] to-[#DCC9AE] flex items-center justify-center text-6xl transition-transform duration-700 group-hover:scale-[1.03]">🪮</div>
+        <p class="mt-6 text-[10px] tracking-[.35em] text-earth">RITUAL DIARIO</p>
+        <h3 class="font-serif text-2xl mt-1">Cepillo Dry Brushing</h3>
+        <p class="text-sm text-charcoal/60 mt-2">Cerdas naturales para activar la circulación en seco.</p>
+        <span class="mt-6 inline-flex items-center justify-between border-t border-charcoal/10 pt-5 text-sm font-medium">Ver en Amazon <span class="transition-transform duration-300 group-hover:translate-x-1">→</span></span>
+      </a>
+      <a href="https://amzn.to/4ufxD2y" target="_blank" rel="noopener sponsored" class="reveal delay-2 group bg-bone rounded-[2rem] p-6 flex flex-col">
+        <div class="aspect-square rounded-2xl bg-gradient-to-br from-[#ECE4D8] to-[#C8BBA6] flex items-center justify-center text-6xl transition-transform duration-700 group-hover:scale-[1.03]">🦘</div>
+        <p class="mt-6 text-[10px] tracking-[.35em] text-earth">MOVIMIENTO</p>
+        <h3 class="font-serif text-2xl mt-1">Cama Elástica</h3>
+        <p class="text-sm text-charcoal/60 mt-2">Saltar impulsa el sistema linfático. Diez minutos al día.</p>
+        <span class="mt-6 inline-flex items-center justify-between border-t border-charcoal/10 pt-5 text-sm font-medium">Ver en Amazon <span class="transition-transform duration-300 group-hover:translate-x-1">→</span></span>
+      </a>
+    </div>
+    <p class="mt-8 text-xs text-charcoal/45 text-center">Enlaces de afiliado: al comprar a través de ellos apoyas a BJÖRK sin coste adicional para ti.</p>
+  </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<section class="relative py-28 md:py-36 bg-sage-dark text-bone overflow-hidden">
+  <div class="absolute -left-32 -bottom-32 w-[420px] h-[420px] text-bone/10 pointer-events-none"><div class="enso w-full h-full !border-[30px]"></div></div>
+  <div class="relative max-w-3xl mx-auto px-5 text-center reveal">
+    <p class="text-[11px] tracking-[.4em] text-bone/70 mb-6">DA EL PASO</p>
+    <h2 class="font-serif text-4xl md:text-6xl leading-tight">Tu cuerpo te lo va a agradecer</h2>
+    <p class="mt-6 text-bone/80 text-lg">Escríbeme y encontramos juntas la sesión que necesitas. Te respondo personalmente.</p>
+    <a data-wa href="#" target="_blank" rel="noopener" class="mt-10 inline-flex items-center gap-3 bg-bone text-charcoal px-9 py-4 rounded-full text-sm tracking-wide hover:bg-cream transition-all duration-300 hover:shadow-2xl">
+      Reservar mi sesión por WhatsApp →
+    </a>
+  </div>
+</section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-charcoal text-bone/80 pt-20 pb-10">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 grid md:grid-cols-12 gap-12">
+    <div class="md:col-span-5">
+      <p class="font-serif text-3xl tracking-[.18em] text-bone">BJÖRK</p>
+      <p class="text-[10px] tracking-[.5em] text-gold mt-1">WELLNESS</p>
+      <p class="mt-6 text-sm leading-relaxed max-w-sm text-bone/60">Drenaje linfático premium, desinflamación y longevidad. Barcelona y online · 🇪🇸 🇬🇧</p>
+    </div>
+    <div class="md:col-span-3">
+      <p class="text-[11px] tracking-[.35em] text-gold mb-5">NAVEGA</p>
+      <ul class="space-y-3 text-sm">
+        <li><a href="#metodo" class="link-underline">El Método</a></li>
+        <li><a href="#servicios" class="link-underline">Servicios</a></li>
+        <li><a href="#historia" class="link-underline">Mi Historia</a></li>
+        <li><a href="#tienda" class="link-underline">Tienda</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-4">
+      <p class="text-[11px] tracking-[.35em] text-gold mb-5">CONTACTO</p>
+      <ul class="space-y-3 text-sm">
+        <li><a data-wa href="#" target="_blank" rel="noopener" class="link-underline">WhatsApp · Reservas y consultas</a></li>
+        <li><a href="mailto:bjorkwellness@gmail.com" class="link-underline">bjorkwellness@gmail.com</a></li>
+        <li><a href="https://instagram.com/bjorkwellness" target="_blank" rel="noopener" class="link-underline">@bjorkwellness</a></li>
+        <li class="text-bone/50">Barcelona, España</li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-5 md:px-10 mt-16 pt-8 border-t border-bone/10 flex flex-col sm:flex-row justify-between gap-4 text-xs text-bone/40">
+    <p>© <span id="year"></span> BJÖRK WELLNESS. Todos los derechos reservados.</p>
+    <p>Los resultados pueden variar en cada persona.</p>
+  </div>
+</footer>
+
+<!-- Botón flotante WhatsApp (móvil) -->
+<a data-wa href="#" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp" class="sm:hidden fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-charcoal text-bone shadow-xl flex items-center justify-center">
+  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script>
+  // ===== WhatsApp =====
+  // Pon aquí el número de Lupe (formato internacional sin + ni espacios, ej. "34600000000")
+  // para que el mensaje predeterminado aparezca escrito. Si se deja vacío, se usa su walink.
+  const WHATSAPP_NUMBER = "";
+  const WALINK = "https://walink.co/3920ec";
+  const DEFAULT_MSG = "¡Hola Lupe! 🌿 He visto tu web y me gustaría reservar una sesión de drenaje linfático. ¿Qué disponibilidad tienes?";
+
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    const msg = a.dataset.msg || DEFAULT_MSG;
+    a.href = WHATSAPP_NUMBER
+      ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
+      : WALINK;
+  });
+
+  // ===== Header al hacer scroll =====
+  const header = document.getElementById('header');
+  const onScroll = () => {
+    const s = window.scrollY > 30;
+    header.classList.toggle('bg-bone/85', s);
+    header.classList.toggle('backdrop-blur-md', s);
+    header.classList.toggle('shadow-sm', s);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ===== Menú móvil =====
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('mobileMenu');
+  const bars = btn.querySelectorAll('span');
+  let open = false;
+  const toggleMenu = (state) => {
+    open = state ?? !open;
+    menu.classList.toggle('opacity-0', !open);
+    menu.classList.toggle('pointer-events-none', !open);
+    btn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    bars[0].style.transform = open ? 'translateY(7px) rotate(45deg)' : '';
+    bars[1].style.opacity = open ? '0' : '1';
+    bars[2].style.transform = open ? 'translateY(-7px) rotate(-45deg)' : '';
+  };
+  btn.addEventListener('click', () => toggleMenu());
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  // ===== Animaciones al hacer scroll =====
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ===== Comparador antes / después =====
+  const range = document.getElementById('range');
+  const before = document.getElementById('before');
+  const handle = document.getElementById('handle');
+  const setPos = v => { before.style.clipPath = `inset(0 ${100 - v}% 0 0)`; handle.style.left = v + '%'; };
+  range.addEventListener('input', e => setPos(e.target.value));
+
+  // Pestañas: cambia aquí las fotos de cada zona (backgroundImage: "url('...')")
+  const zonas = [
+    { label: 'ABDOMEN', before: 'linear-gradient(135deg,#E2D3BF,#CDB79C)', after: 'linear-gradient(135deg,#C9D3C4,#B9C6B3)' },
+    { label: 'PIERNAS', before: 'linear-gradient(135deg,#E6D7C6,#C9AF93)', after: 'linear-gradient(135deg,#D3DBCD,#AEBDA8)' },
+    { label: 'ROSTRO',  before: 'linear-gradient(135deg,#EADFD0,#D2BEA5)', after: 'linear-gradient(135deg,#DCE3D6,#BCC9B6)' }
+  ];
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    const z = zonas[t.dataset.tab];
+    tabs.forEach(o => { o.classList.remove('bg-charcoal','text-bone','border-charcoal'); o.classList.add('border-charcoal/25'); });
+    t.classList.add('bg-charcoal','text-bone','border-charcoal'); t.classList.remove('border-charcoal/25');
+    before.style.backgroundImage = z.before;
+    document.getElementById('after').style.backgroundImage = z.after;
+    document.getElementById('compareLabel').textContent = 'FOTOS · ' + z.label;
+    range.value = 50; setPos(50);
+  }));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
